@@ -1,5 +1,5 @@
 // Kharcha offline cache. Change VERSION when you ship a new build so phones pick up the update.
-const VERSION = 'kharcha-v1.1.0';
+const VERSION = 'kharcha-v1.2.0';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './fonts.css', './privacy.html',
   './icons/icon-192.png', './icons/icon-512.png'];
 

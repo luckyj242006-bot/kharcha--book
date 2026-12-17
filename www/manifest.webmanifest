@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Kharcha",
   "short_name": "Kharcha",
-  "description": "A daily spend book. Log spends, set a budget from your salary, get alerts when you pass a limit, and track money you lent.",
+  "description": "A daily spend book. Log spends, track group expenses with friends, set a budget from your salary, get alerts when you pass a limit, and track money you lent.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

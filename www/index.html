@@ -219,11 +219,12 @@ details.panel[open] summary::after{content:"-"}
 .dock::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(140px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 50%,transparent);z-index:-1}
 .dock-in{max-width:560px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .fab{pointer-events:auto;display:flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:99px;padding:14px 22px;font-weight:700;box-shadow:0 10px 24px rgba(11,107,88,.32)}
-.nav{pointer-events:auto;align-self:stretch;display:grid;grid-template-columns:repeat(4,1fr);background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;margin-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:5px;box-shadow:0 12px 30px rgba(10,30,24,.14)}
-.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;background:none;border:0;color:var(--muted);font-size:12px;font-weight:600;border-radius:18px}
-.tab .ic{padding:4px 20px;border-radius:99px;display:grid;place-items:center}
+.nav{pointer-events:auto;align-self:stretch;display:grid;grid-template-columns:repeat(5,1fr);background:color-mix(in srgb,var(--surface) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:24px;margin-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:5px;box-shadow:0 12px 30px rgba(10,30,24,.14)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;background:none;border:0;color:var(--muted);font-size:12px;font-weight:600;border-radius:18px;min-width:0}
+.tab .ic{padding:4px 12px;border-radius:99px;display:grid;place-items:center}
 .tab[aria-current="page"]{color:var(--accent)}
 .tab[aria-current="page"] .ic{background:var(--accent-soft)}
+@media (max-width:399px){.tab{font-size:11px}.tab .ic{padding:4px 9px}}
 
 .overlay{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(8,16,12,.55);padding-top:env(safe-area-inset-top,0px)}
 .sheet{width:100%;max-width:560px;max-height:94%;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;display:flex;flex-direction:column;gap:14px;
@@ -265,6 +266,57 @@ details.panel[open] summary::after{content:"-"}
 }
 .foot{text-align:center;margin:6px 0 0}
 .foot a{color:var(--accent);font-weight:600}
+
+/* Groups & shared history */
+.g-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.g-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;flex:1;min-width:0;scrollbar-width:none}
+.g-pills::-webkit-scrollbar{display:none}
+.g-pill{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font:600 13px var(--font-body);white-space:nowrap;box-shadow:var(--shadow)}
+.g-pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn-xs{padding:7px 11px;border-radius:99px;border:1px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.btn-xs.soft{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.g-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 12px;box-shadow:var(--shadow)}
+.g-me{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px}
+.g-dot{width:10px;height:10px;border-radius:50%;flex:none}
+.g-strip-actions{display:flex;gap:6px;flex-wrap:wrap}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface-2);border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:transparent;padding:8px 6px;border-radius:11px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:var(--shadow)}
+.m-chips{display:flex;flex-wrap:wrap;gap:8px}
+.m-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;background:var(--surface-2);font-size:12px;font-weight:600}
+.m-chip.pos{background:var(--accent-soft);color:var(--accent)}
+.m-chip.neg{background:var(--red-soft);color:var(--red)}
+.settle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line)}
+.settle-row:first-child{border-top:0}
+.settle-txt{font-size:14px;min-width:0;overflow-wrap:anywhere}
+.g-filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-filters .full{grid-column:1 / -1}
+.sel{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;font-size:13px}
+.sel:focus{border-color:var(--accent);outline:none}
+.split-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.split-row:first-child{border-top:0}
+.split-chk{display:flex;align-items:center;gap:8px;font-weight:500;flex:1;min-width:0;cursor:pointer}
+.split-chk input{width:18px;height:18px;accent-color:var(--accent)}
+.split-row .money{width:130px;flex:none;box-shadow:none}
+.split-row .money input{font-size:15px;padding:8px 0}
+.tl{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow)}
+.tl li+li{border-top:1px solid var(--line)}
+.tl-item{padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start}
+.tl-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--surface-2);color:var(--muted);margin-top:2px}
+.tl-dot.add{background:var(--accent-soft);color:var(--accent)}
+.tl-dot.edit{background:var(--amber-soft);color:var(--amber)}
+.tl-dot.del{background:var(--red-soft);color:var(--red)}
+.tl-dot.settle{background:var(--accent-soft);color:var(--accent)}
+.tl-body{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tl-title{font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.tl-meta{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 8px}
+.tl-amt{font:700 14px var(--font-display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sync-box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.chk-row{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.chk-row input{width:18px;height:18px;accent-color:var(--accent)}
+.code-box{font:600 12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface-2);padding:10px 12px;border-radius:12px;word-break:break-all;max-height:92px;overflow:auto;user-select:all}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.period-btn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:4px 10px;font-size:11px;font-weight:700}
 </style>
 </head>
 <body>
@@ -301,6 +353,103 @@ details.panel[open] summary::after{content:"-"}
     <div class="panel" id="d-cats"></div>
     <h2 class="h">Entries</h2>
     <ul class="list" id="d-list"></ul>
+  </section>
+
+  <section id="tab-groups" aria-label="Groups" hidden>
+    <div class="g-bar">
+      <div class="g-pills" id="g-picker" role="group" aria-label="Your groups"></div>
+      <div style="display:flex;gap:6px;flex:none">
+        <button type="button" class="btn-xs soft" id="g-new-btn">+ New</button>
+        <button type="button" class="btn-xs" id="g-join-btn">Join / Sync</button>
+      </div>
+    </div>
+
+    <div id="g-empty" class="card" hidden>
+      <strong>Track expenses together as a group</strong>
+      <p>Create a shared book for roommates, trips, events or family. Everyone can add spends, split equally or by exact amounts, see who owes whom, and view a complete history of where money was used.</p>
+      <div class="actions" style="width:100%">
+        <button type="button" class="btn primary" id="g-empty-new">Create a group</button>
+        <button type="button" class="btn quiet" id="g-empty-join">Join / Sync</button>
+      </div>
+    </div>
+
+    <div id="g-active" style="display:flex;flex-direction:column;gap:14px">
+      <div class="g-strip">
+        <button type="button" class="g-me" id="g-me-btn" style="background:none;border:0;padding:2px 0;text-align:left">
+          <span class="g-dot" id="g-me-dot"></span>
+          <span>Acting as <strong id="g-me-name">You</strong> <span class="note">(tap to switch)</span></span>
+        </button>
+        <div class="g-strip-actions">
+          <button type="button" class="btn-xs soft" id="g-share-btn">Share / Sync</button>
+          <button type="button" class="btn-xs" id="g-sync-now-btn" hidden>Sync now</button>
+          <button type="button" class="btn-xs" id="g-cfg-btn">Settings</button>
+        </div>
+      </div>
+
+      <div class="balance" id="g-hero">
+        <div class="hero">
+          <div class="hero-top">
+            <div class="eyebrow" id="g-eyebrow">Group spend</div>
+            <button type="button" class="period-btn" id="g-period-btn">This month</button>
+          </div>
+          <div class="big" id="g-total">₹0</div>
+          <div id="g-verdict"></div>
+          <div id="g-meter-wrap" hidden></div>
+        </div>
+        <div class="triple" id="g-triple"></div>
+      </div>
+
+      <div class="panel pad" id="g-balances-wrap">
+        <div class="row-top">
+          <strong style="font:700 15px var(--font-display)">Group balances</strong>
+          <button type="button" class="btn-xs soft" id="g-settle-btn">Settle up</button>
+        </div>
+        <div class="m-chips" id="g-member-pills"></div>
+        <div id="g-settle-plan"></div>
+      </div>
+
+      <div class="seg" role="tablist" aria-label="Group views" id="g-subnav">
+        <button type="button" role="tab" data-gview="expenses" aria-selected="true">Expenses</button>
+        <button type="button" role="tab" data-gview="where" aria-selected="false">Where it went</button>
+        <button type="button" role="tab" data-gview="history" aria-selected="false">History</button>
+      </div>
+
+      <div id="g-pane-expenses" style="display:flex;flex-direction:column;gap:12px">
+        <div class="g-filters">
+          <input class="txt full" id="g-search" type="search" placeholder="Search note, place or member..." autocomplete="off">
+          <select class="sel" id="g-f-member" aria-label="Filter by member"></select>
+          <select class="sel" id="g-f-cat" aria-label="Filter by category"></select>
+        </div>
+        <ul class="list" id="g-exp-list"></ul>
+        <details class="panel" id="g-set-wrap"><summary>Recorded settlements</summary><div id="g-set-list"></div></details>
+      </div>
+
+      <div id="g-pane-where" style="display:flex;flex-direction:column;gap:12px" hidden>
+        <h2 class="h">By category</h2>
+        <div class="panel" id="g-cats"></div>
+        <h2 class="h">Who paid</h2>
+        <div class="panel" id="g-by-member"></div>
+        <h2 class="h">How it was paid</h2>
+        <div class="panel" id="g-by-mode"></div>
+        <div class="actions">
+          <button type="button" class="btn soft" id="g-text-share" style="flex:1">Share readable summary</button>
+        </div>
+      </div>
+
+      <div id="g-pane-history" style="display:flex;flex-direction:column;gap:12px" hidden>
+        <div class="g-filters">
+          <input class="txt full" id="g-hist-search" type="search" placeholder="Search activity history..." autocomplete="off">
+          <select class="sel full" id="g-hist-filter" aria-label="Filter history type">
+            <option value="all">All activity</option>
+            <option value="exp">Expenses added</option>
+            <option value="edit">Edits &amp; removals</option>
+            <option value="settle">Settlements</option>
+            <option value="group">Members &amp; sync</option>
+          </select>
+        </div>
+        <ul class="tl" id="g-hist-list"></ul>
+      </div>
+    </div>
   </section>
 
   <section id="tab-loans" aria-label="Loans" hidden>
@@ -382,6 +531,7 @@ details.panel[open] summary::after{content:"-"}
     <button type="button" class="fab" id="fab"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span id="fab-label">Add spend</span></button>
     <nav class="nav" aria-label="Sections">
       <button type="button" class="tab" data-tab="day" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>Day</button>
+      <button type="button" class="tab" data-tab="groups"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.2 2.7-5 6-5s6 1.8 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.3c2.5.4 4.5 2 4.5 4.7"/></svg></span>Groups</button>
       <button type="button" class="tab" data-tab="loans"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Loans</button>
       <button type="button" class="tab" data-tab="budget"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8a3 3 0 0 1 3-3h10v3"/><rect x="4" y="8" width="16" height="12" rx="3"/><circle cx="16" cy="14" r="1.2"/></svg></span>Budget</button>
       <button type="button" class="tab" data-tab="insights"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span>Insights</button>
@@ -474,6 +624,168 @@ details.panel[open] summary::after{content:"-"}
     <div class="actions">
       <button type="button" class="btn quiet" id="disc-no" style="flex:1">No thanks</button>
       <button type="button" class="btn primary" id="disc-yes">Agree and continue</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="g-exp-overlay" hidden>
+  <form class="sheet" id="g-exp-sheet" novalidate role="dialog" aria-modal="true" aria-labelledby="ge-title">
+    <div class="sheet-head">
+      <h2 class="h" id="ge-title">Add group spend</h2>
+      <button type="button" class="icon-btn" id="ge-close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="field">
+      <label class="lbl" for="ge-amount">Amount</label>
+      <div class="money"><span>₹</span><input id="ge-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"></div>
+    </div>
+    <fieldset><legend>Paid by</legend><div class="chips" id="ge-paidby"></div></fieldset>
+    <fieldset><legend>Split method</legend><div class="chips" id="ge-split-type"></div></fieldset>
+    <div class="field">
+      <span class="lbl">Split among</span>
+      <div class="panel" id="ge-splits" style="padding:4px 14px"></div>
+      <p class="hint" id="ge-split-hint"></p>
+    </div>
+    <fieldset><legend>Category</legend><div class="chips" id="ge-cats"></div></fieldset>
+    <div class="field">
+      <label class="lbl" for="ge-note">Where it was used / note</label>
+      <input class="txt" id="ge-note" type="text" maxlength="80" placeholder="e.g. Groceries at DMart, Electricity bill" autocomplete="off">
+    </div>
+    <fieldset><legend>Paid with</legend><div class="chips" id="ge-modes"></div></fieldset>
+    <div class="field">
+      <label class="lbl" for="ge-date">Date</label>
+      <input class="txt" id="ge-date" type="date">
+    </div>
+    <label class="chk-row"><input type="checkbox" id="ge-sync-personal"><span>Also add my share to my personal Day book</span></label>
+    <p class="err" id="ge-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn danger" id="ge-delete" hidden>Delete</button>
+      <button type="submit" class="btn primary" id="ge-save">Save group spend</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="g-settle-overlay" hidden>
+  <form class="sheet" id="g-settle-sheet" novalidate role="dialog" aria-modal="true" aria-labelledby="gs-title">
+    <div class="sheet-head">
+      <h2 class="h" id="gs-title">Record settlement</h2>
+      <button type="button" class="icon-btn" id="gs-close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <fieldset><legend>Who paid</legend><div class="chips" id="gs-from"></div></fieldset>
+    <fieldset><legend>Paid to</legend><div class="chips" id="gs-to"></div></fieldset>
+    <div class="field">
+      <label class="lbl" for="gs-amount">Amount</label>
+      <div class="money"><span>₹</span><input id="gs-amount" type="number" inputmode="decimal" min="0" step="any" placeholder="0" autocomplete="off"></div>
+    </div>
+    <fieldset><legend>Paid with</legend><div class="chips" id="gs-modes"></div></fieldset>
+    <div class="field">
+      <label class="lbl" for="gs-date">Date</label>
+      <input class="txt" id="gs-date" type="date">
+    </div>
+    <div class="field">
+      <label class="lbl" for="gs-note">Note</label>
+      <input class="txt" id="gs-note" type="text" maxlength="80" placeholder="Optional, e.g. GPay settled" autocomplete="off">
+    </div>
+    <p class="err" id="gs-error" role="alert"></p>
+    <div class="actions">
+      <button type="submit" class="btn primary">Save settlement</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="g-cfg-overlay" hidden>
+  <form class="sheet" id="g-cfg-sheet" novalidate role="dialog" aria-modal="true" aria-labelledby="gc-title">
+    <div class="sheet-head">
+      <h2 class="h" id="gc-title">New group</h2>
+      <button type="button" class="icon-btn" id="gc-close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="field">
+      <label class="lbl" for="gc-name">Group name</label>
+      <input class="txt" id="gc-name" type="text" maxlength="40" placeholder="e.g. Flat 302, Goa Trip, Family" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="lbl" for="gc-budget">Monthly group budget (optional)</label>
+      <div class="money"><span>₹</span><input id="gc-budget" type="number" inputmode="numeric" min="0" step="100" placeholder="0 (no limit)" autocomplete="off"></div>
+    </div>
+    <div class="field">
+      <span class="lbl">Members</span>
+      <div class="repay">
+        <input class="txt" id="gc-member-in" type="text" maxlength="28" placeholder="Add person name" autocomplete="off">
+        <button type="button" class="btn soft" id="gc-add-member">Add</button>
+      </div>
+      <div class="panel" id="gc-members-list" style="padding:4px 14px"></div>
+    </div>
+    <div class="field">
+      <label class="lbl" for="gc-me-select">Who are you on this device?</label>
+      <select class="sel" id="gc-me-select"></select>
+    </div>
+    <details class="panel" id="gc-live-wrap">
+      <summary>Live cloud sync (optional)</summary>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:6px 0 14px">
+        <p class="hint">By default, Kharcha works 100% offline and syncs via Share Links/Codes. For instant automatic sync across phones, paste a free Firebase Realtime Database URL (e.g. <code>https://your-app-default-rtdb.firebaseio.com</code>).</p>
+        <div class="field">
+          <label class="lbl" for="gc-sync-url">Sync database URL</label>
+          <input class="txt" id="gc-sync-url" type="url" placeholder="https://...-rtdb.firebaseio.com" autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="lbl" for="gc-sync-pin">Encryption PIN (optional)</label>
+          <input class="txt" id="gc-sync-pin" type="password" maxlength="40" placeholder="Encrypts group data before upload" autocomplete="off">
+        </div>
+        <div class="actions">
+          <button type="button" class="btn soft" id="gc-sync-test" style="flex:1">Test &amp; Sync Now</button>
+        </div>
+        <p class="note" id="gc-sync-status" style="margin:0"></p>
+      </div>
+    </details>
+    <p class="err" id="gc-error" role="alert"></p>
+    <div class="actions">
+      <button type="button" class="btn danger" id="gc-delete" hidden>Delete group</button>
+      <button type="submit" class="btn primary" id="gc-save">Save group</button>
+    </div>
+  </form>
+</div>
+
+<div class="overlay" id="g-sync-overlay" hidden>
+  <div class="sheet" id="g-sync-sheet" role="dialog" aria-modal="true" aria-labelledby="gy-title">
+    <div class="sheet-head">
+      <h2 class="h" id="gy-title">Share &amp; Sync Group</h2>
+      <button type="button" class="icon-btn" id="gy-close" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="seg" role="tablist" id="gy-tabs">
+      <button type="button" role="tab" data-gymode="share" aria-selected="true">Share updates</button>
+      <button type="button" role="tab" data-gymode="join" aria-selected="false">Join / Merge</button>
+    </div>
+    <div id="gy-share-pane" style="display:flex;flex-direction:column;gap:12px">
+      <p class="hint" id="gy-share-info">Send this link or sync code to group members. Opening or pasting it merges everyone's expenses and history without overwriting anyone's entries.</p>
+      <div class="code-box" id="gy-code-preview">Generating sync code...</div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="gy-share-link">Share invite link</button>
+        <button type="button" class="btn soft" id="gy-copy-code">Copy code</button>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn quiet" id="gy-export-file" style="flex:1">Save group file</button>
+        <button type="button" class="btn quiet" id="gy-share-summary" style="flex:1">Share text summary</button>
+      </div>
+    </div>
+    <div id="gy-join-pane" style="display:flex;flex-direction:column;gap:12px" hidden>
+      <div class="field">
+        <label class="lbl" for="gy-input">Paste invite link or sync code</label>
+        <textarea class="tarea" id="gy-input" placeholder="Paste https://...#sync=... or KB1... code here"></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn soft" id="gy-parse-btn" style="flex:1">Read code</button>
+        <button type="button" class="btn quiet" id="gy-file-btn" style="flex:1">Open group file</button>
+        <input type="file" id="gy-file" accept=".json,application/json" hidden>
+      </div>
+      <div id="gy-preview" class="sync-box" hidden></div>
+      <div class="field" id="gy-who-wrap" hidden>
+        <label class="lbl" for="gy-who-sel">Who are you in this group?</label>
+        <select class="sel" id="gy-who-sel"></select>
+        <input class="txt" id="gy-new-me" type="text" maxlength="28" placeholder="Enter your name" hidden autocomplete="off">
+      </div>
+      <p class="err" id="gy-err" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="btn primary" id="gy-merge-btn" hidden>Merge &amp; Join Group</button>
+      </div>
     </div>
   </div>
 </div>
@@ -628,7 +940,42 @@ function sampleState(){
     {id:'sl1',nid:1000000000,person:'Rahul',amount:2000,given:dd(-12),due:dd(2),note:'For books',repaid:[],s:true},
     {id:'sl2',nid:1000000004,person:'Priya',amount:500,given:dd(-20),due:dd(-5),note:'Auto fare and lunch',repaid:[{date:dd(-3),amount:200}],s:true}
   ];
-  return {salary:32000,save:6000,sampleBudget:true,entries:entries,loans:loans,loanSeq:2};
+  const sg=sampleGroup(y,m,d,dd);
+  return {salary:32000,save:6000,sampleBudget:true,entries:entries,loans:loans,loanSeq:2,groups:[sg],activeGroupId:sg.id};
+}
+
+function sampleGroup(y,m,d,dd){
+  const ym=y+'-'+pad(m+1)+'-';
+  const now=Date.now();
+  const members=[
+    {id:'gm_you',name:'You',color:'#0B6B58',joinedAt:now-86400000*14},
+    {id:'gm_rahul',name:'Rahul',color:'#2563C9',joinedAt:now-86400000*14},
+    {id:'gm_priya',name:'Priya',color:'#B85F0E',joinedAt:now-86400000*13},
+    {id:'gm_aman',name:'Aman',color:'#7048C2',joinedAt:now-86400000*12}
+  ];
+  const ids=members.map(x=>x.id);
+  const eq=amt=>splitEqual(amt,ids);
+  const expenses=[
+    {id:'ge1',amount:12000,cat:'bills',note:'Flat rent',mode:'upi',paidBy:'gm_you',splitType:'equal',splitWith:ids,splits:eq(12000),date:ym+'01',createdAt:now-86400000*12,updatedAt:now-86400000*12,createdBy:'gm_you',s:true},
+    {id:'ge2',amount:1640,cat:'food',note:'DMart groceries & essentials',mode:'upi',paidBy:'gm_rahul',splitType:'equal',splitWith:ids,splits:eq(1640),date:dd(-4),createdAt:now-86400000*4,updatedAt:now-86400000*4,createdBy:'gm_rahul',s:true},
+    {id:'ge3',amount:1120,cat:'bills',note:'Electricity & Wi-Fi bill',mode:'upi',paidBy:'gm_priya',splitType:'equal',splitWith:ids,splits:eq(1120),date:dd(-2),createdAt:now-86400000*2,updatedAt:now-86400000*2,createdBy:'gm_priya',s:true},
+    {id:'ge4',amount:900,cat:'food',note:'Dinner at Sagar Ratna',mode:'card',paidBy:'gm_you',splitType:'equal',splitWith:['gm_you','gm_rahul','gm_aman'],splits:splitEqual(900,['gm_you','gm_rahul','gm_aman']),date:dd(-1),createdAt:now-86400000,updatedAt:now-86400000,createdBy:'gm_you',s:true}
+  ];
+  const settlements=[
+    {id:'gs1',from:'gm_aman',to:'gm_you',amount:2500,mode:'upi',note:'Part rent transfer',date:dd(-3),createdAt:now-86400000*3,updatedAt:now-86400000*3,createdBy:'gm_aman',s:true}
+  ];
+  const history=[
+    {id:'gh5',ts:now-86400000,actorId:'gm_you',actorName:'You',type:'exp',summary:'Added ₹900 for Dinner at Sagar Ratna (split among 3)',amount:900,cat:'food',expId:'ge4'},
+    {id:'gh4',ts:now-86400000*2,actorId:'gm_priya',actorName:'Priya',type:'exp',summary:'Added ₹1,120 for Electricity & Wi-Fi bill (split equally)',amount:1120,cat:'bills',expId:'ge3'},
+    {id:'gh3',ts:now-86400000*3,actorId:'gm_aman',actorName:'Aman',type:'settle',summary:'Aman paid You ₹2,500 via UPI (Part rent transfer)',amount:2500},
+    {id:'gh2',ts:now-86400000*4,actorId:'gm_rahul',actorName:'Rahul',type:'exp',summary:'Added ₹1,640 for DMart groceries & essentials (split equally)',amount:1640,cat:'food',expId:'ge2'},
+    {id:'gh1',ts:now-86400000*12,actorId:'gm_you',actorName:'You',type:'exp',summary:'Added ₹12,000 for Flat rent (split equally)',amount:12000,cat:'bills',expId:'ge1'}
+  ];
+  return {
+    id:'grp_sample',code:'FLT302',name:'Flat 302 (Sample)',budget:20000,
+    members:members,meId:'gm_you',expenses:expenses,settlements:settlements,history:history,
+    updatedAt:now,syncUrl:'',s:true
+  };
 }
 
 function load(){
@@ -646,7 +993,11 @@ if(!state.limits.cats)state.limits.cats={};
 if(!Array.isArray(state.alerts))state.alerts=[];
 if(!Array.isArray(state.loans))state.loans=[];
 if(!(state.loanSeq>0))state.loanSeq=state.loans.length;
+if(!Array.isArray(state.groups))state.groups=[];
+if(!state.groupPins||typeof state.groupPins!=='object')state.groupPins={};
+if(!state.activeGroupId&&state.groups.length)state.activeGroupId=state.groups[0].id;
 let viewDay=today(), tab='day', editingId=null, kindTouched=false, deleteArmed=false;
+let gSubView='expenses', gPeriod='month', editingGExpId=null, geDelArmed=false, editingGroupId=null, gcDelArmed=false, gcDraftMembers=[], gcSyncDraft='';
 
 const spendable=()=>Math.max(0,r2(state.salary-state.save));
 const lim=()=>state.limits;
@@ -759,7 +1110,662 @@ function renderLoanHist(){
 }
 function afterLoanChange(){save();renderLoans();renderAlerts();renderBanner();syncLoanReminders();}
 
-function renderBanner(){$('#banner').hidden=!(state.entries.some(e=>e.s)||state.sampleBudget||state.loans.some(l=>l.s));}
+/*GROUPS-START*/
+const GROUP_COLORS=['#0B6B58','#2563C9','#B85F0E','#7048C2','#BA3A75','#0B8199','#25834F','#8A6D0B'];
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const genGroupCode=()=>Math.random().toString(36).slice(2,8).toUpperCase().replace(/[^A-Z0-9]/g,'K').padEnd(6,'X');
+
+function splitEqual(amount,ids){
+  const out={};
+  if(!ids||!ids.length)return out;
+  const totalP=Math.round((Number(amount)||0)*100);
+  const base=Math.floor(totalP/ids.length);
+  let rem=totalP-base*ids.length;
+  ids.forEach(id=>{const p=base+(rem>0?1:0);if(rem>0)rem--;out[id]=p/100;});
+  return out;
+}
+
+function activeGroup(){
+  if(!state.groups.length)return null;
+  let g=state.groups.find(x=>x.id===state.activeGroupId);
+  if(!g){g=state.groups[0];state.activeGroupId=g.id;}
+  return g;
+}
+function memberById(g,id){return (g&&g.members||[]).find(m=>m.id===id)||{id:id,name:'Former member',color:'#5F6F67'};}
+function meMember(g){return (g&&g.members||[]).find(m=>m.id===g.meId)||(g&&g.members&&g.members[0])||{id:'',name:'You',color:'#0B6B58'};}
+
+function groupBalances(g){
+  const bal={};
+  (g.members||[]).forEach(m=>{bal[m.id]={net:0,paid:0,share:0};});
+  const ensure=id=>{if(!bal[id])bal[id]={net:0,paid:0,share:0};return bal[id];};
+  (g.expenses||[]).forEach(e=>{
+    if(e.deleted)return;
+    const amt=r2(e.amount||0);
+    const p=ensure(e.paidBy);
+    p.paid=r2(p.paid+amt);
+    p.net=r2(p.net+amt);
+    const sp=e.splits||{};
+    Object.keys(sp).forEach(mid=>{
+      const v=r2(sp[mid]||0);
+      if(!(v>0))return;
+      const m=ensure(mid);
+      m.share=r2(m.share+v);
+      m.net=r2(m.net-v);
+    });
+  });
+  (g.settlements||[]).forEach(s=>{
+    if(s.deleted)return;
+    const amt=r2(s.amount||0);
+    if(!(amt>0))return;
+    const f=ensure(s.from), t=ensure(s.to);
+    f.net=r2(f.net+amt);
+    t.net=r2(t.net-amt);
+  });
+  return bal;
+}
+
+function simplifyDebts(g,bal){
+  const creds=[], debts=[];
+  Object.keys(bal).forEach(id=>{
+    const v=r2(bal[id].net);
+    if(v>=0.01)creds.push({id:id,amt:v});
+    else if(v<=-0.01)debts.push({id:id,amt:-v});
+  });
+  creds.sort((a,b)=>b.amt-a.amt);
+  debts.sort((a,b)=>b.amt-a.amt);
+  const out=[];
+  let i=0,j=0;
+  while(i<debts.length&&j<creds.length){
+    const pay=r2(Math.min(debts[i].amt,creds[j].amt));
+    if(pay>=0.01)out.push({from:debts[i].id,to:creds[j].id,amount:pay});
+    debts[i].amt=r2(debts[i].amt-pay);
+    creds[j].amt=r2(creds[j].amt-pay);
+    if(debts[i].amt<0.01)i++;
+    if(creds[j].amt<0.01)j++;
+  }
+  return out;
+}
+
+function pushHistory(g,item){
+  if(!Array.isArray(g.history))g.history=[];
+  const h=Object.assign({id:uid('gh'),ts:Date.now()},item);
+  if(!g.history.some(x=>x.id===h.id))g.history.unshift(h);
+  g.history.sort((a,b)=>b.ts-a.ts);
+  if(g.history.length>500)g.history=g.history.slice(0,500);
+}
+
+function fmtStamp(ts){
+  const d=new Date(ts);
+  return d.toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' · '+d.toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+}
+
+function syncPersonalEntry(g,exp,linked){
+  const idx=state.entries.findIndex(x=>x.gExpId===exp.id&&x.gId===g.id);
+  const share=r2((exp.splits&&exp.splits[g.meId])||0);
+  if(exp.deleted||!linked||!(share>0)){
+    if(idx>=0)state.entries.splice(idx,1);
+    return;
+  }
+  const entry={
+    id:idx>=0?state.entries[idx].id:uid('e'),
+    date:exp.date,
+    amount:share,
+    cat:exp.cat||'other',
+    note:('['+g.name+'] '+(exp.note||catById(exp.cat).name)).slice(0,80),
+    mode:exp.mode||'upi',
+    kind:catById(exp.cat).kind,
+    gId:g.id,
+    gExpId:exp.id
+  };
+  const prev=state.entries.slice();
+  if(idx>=0)state.entries[idx]=entry;
+  else state.entries.push(entry);
+  pushAlerts(checkLimits(prev,state.entries,entry));
+}
+
+function periodExpenses(g){
+  const ym=today().slice(0,7);
+  return (g.expenses||[]).filter(e=>!e.deleted&&(gPeriod==='all'||e.date.startsWith(ym)));
+}
+
+function renderGroups(){
+  const picker=$('#g-picker');
+  picker.innerHTML=state.groups.map(g=>`<button type="button" class="g-pill" data-gid="${esc(g.id)}" aria-pressed="${g.id===state.activeGroupId?'true':'false'}">${esc(g.name)}</button>`).join('');
+  const g=activeGroup();
+  $('#g-empty').hidden=!!g;
+  $('#g-active').hidden=!g;
+  if(!g)return;
+
+  const me=meMember(g);
+  $('#g-me-dot').style.background=me.color||'#0B6B58';
+  $('#g-me-name').textContent=me.name;
+  $('#g-sync-now-btn').hidden=!(g.syncUrl&&g.syncUrl.trim());
+  $('#g-period-btn').textContent=gPeriod==='month'?'This month':'All time';
+  $('#g-eyebrow').textContent=g.name+(gPeriod==='month'?' · This month':' · All time');
+
+  const list=periodExpenses(g);
+  const total=sum(list);
+  const bal=groupBalances(g);
+  const myBal=bal[me.id]||{net:0,paid:0,share:0};
+  const myMonthShare=r2(list.reduce((s,e)=>s+((e.splits&&e.splits[me.id])||0),0));
+  const myMonthPaid=r2(list.filter(e=>e.paidBy===me.id).reduce((s,e)=>s+e.amount,0));
+
+  $('#g-total').textContent=inr(total);
+  const debts=simplifyDebts(g,bal);
+  if(gPeriod==='month'&&g.budget>0){
+    const ratio=total/g.budget, left=r2(g.budget-total);
+    const cls=ratio>1?'over':(ratio>=0.8?'warn':'');
+    $('#g-verdict').innerHTML=left>=0
+      ?`<div><span class="ok">${inr(left)} left</span> <span class="mut">of ${inr(g.budget)} group budget</span></div>`
+      :`<div><span class="bad">${inr(-left)} over</span> <span class="mut">your ${inr(g.budget)} group budget</span></div>`;
+    $('#g-meter-wrap').hidden=false;
+    $('#g-meter-wrap').innerHTML=`<div class="meter"><i class="${cls}" style="width:${Math.min(100,ratio*100).toFixed(1)}%"></i></div>`;
+  }else{
+    $('#g-meter-wrap').hidden=true;
+    $('#g-verdict').innerHTML=`<div class="sub">${list.length} expense${list.length===1?'':'s'} across ${g.members.length} ${g.members.length===1?'person':'people'}</div>`;
+  }
+
+  const netVal=r2(myBal.net);
+  const netCls=netVal<-0.01?'neg':'';
+  const netLbl=netVal>=0.01?'Owed to you':(netVal<=-0.01?'You owe':'All settled');
+  $('#g-triple').innerHTML=
+    `<div><div class="k">Your share</div><div class="v">${inr(myMonthShare)}</div></div>`+
+    `<div><div class="k">You paid</div><div class="v">${inr(myMonthPaid)}</div></div>`+
+    `<div><div class="k">${netLbl}</div><div class="v ${netCls}">${inr(Math.abs(netVal))}</div></div>`;
+
+  $('#g-member-pills').innerHTML=g.members.map(m=>{
+    const v=r2((bal[m.id]&&bal[m.id].net)||0);
+    const cls=v>=0.01?'pos':(v<=-0.01?'neg':'');
+    const txt=v>=0.01?'+'+inr(v):(v<=-0.01?inr(v):'Settled');
+    return `<span class="m-chip ${cls}"><span class="g-dot" style="background:${esc(m.color||'#0B6B58')}"></span>${esc(m.name)}: ${txt}</span>`;
+  }).join('');
+
+  $('#g-settle-plan').innerHTML=debts.length
+    ?debts.map(d=>{
+      const fm=memberById(g,d.from), tm=memberById(g,d.to);
+      return `<div class="settle-row"><span class="settle-txt"><strong>${esc(fm.name)}</strong> owes <strong>${esc(tm.name)}</strong> ${inr(d.amount)}</span><button type="button" class="btn-xs soft" data-qsettle="${esc(d.from)}|${esc(d.to)}|${d.amount}">Settle</button></div>`;
+    }).join('')
+    :'<p class="note" style="margin:6px 0 0">Everyone is settled up.</p>';
+
+  // Filters
+  const fMem=$('#g-f-member'), prevMem=fMem.value||'all';
+  fMem.innerHTML='<option value="all">All members</option>'+g.members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+  if([...fMem.options].some(o=>o.value===prevMem))fMem.value=prevMem;
+
+  const fCat=$('#g-f-cat'), prevCat=fCat.value||'all';
+  fCat.innerHTML='<option value="all">All categories</option>'+CATS.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('');
+  if([...fCat.options].some(o=>o.value===prevCat))fCat.value=prevCat;
+
+  const q=($('#g-search').value||'').trim().toLowerCase();
+  const selMem=fMem.value, selCat=fCat.value;
+  const filtered=list.filter(e=>{
+    if(selCat!=='all'&&e.cat!==selCat)return false;
+    if(selMem!=='all'&&e.paidBy!==selMem&&!(e.splits&&e.splits[selMem]>0))return false;
+    if(q){
+      const hay=((e.note||'')+' '+catById(e.cat).name+' '+memberById(g,e.paidBy).name).toLowerCase();
+      if(!hay.includes(q))return false;
+    }
+    return true;
+  }).slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0));
+
+  $('#g-exp-list').innerHTML=filtered.length
+    ?filtered.map(e=>{
+      const c=catById(e.cat), payer=memberById(g,e.paidBy);
+      const myShare=r2((e.splits&&e.splits[me.id])||0);
+      const cnt=Object.keys(e.splits||{}).filter(k=>e.splits[k]>0).length;
+      return `<li><button type="button" class="item" data-gexp="${esc(e.id)}" style="--cc:var(--c-${c.id})">`+
+        `<span class="ci">${catSvg(c.id)}</span>`+
+        `<span class="tx"><span class="t">${esc(e.note||c.name)}</span>`+
+        `<span class="m"><span>${esc(fmtDate(e.date))}</span><span>Paid by <strong>${esc(payer.name)}</strong></span><span>${esc(modeName(e.mode))}</span><span class="pill">${cnt} split</span>${myShare>0?`<span class="pill good">Your share ${inr(myShare)}</span>`:''}</span></span>`+
+        `<span class="a">${inr(e.amount)}</span></button></li>`;
+    }).join('')
+    :'<li><p class="note" style="padding:14px;margin:0">No group expenses match this view. Tap Add group spend to log one.</p></li>';
+
+  const sets=(g.settlements||[]).filter(s=>!s.deleted).slice().sort((a,b)=>b.date.localeCompare(a.date)||(b.createdAt||0)-(a.createdAt||0));
+  $('#g-set-wrap').hidden=!sets.length;
+  $('#g-set-list').innerHTML=sets.map(s=>{
+    const fm=memberById(g,s.from), tm=memberById(g,s.to);
+    return `<div class="settle-row"><div class="settle-txt"><strong>${esc(fm.name)}</strong> → <strong>${esc(tm.name)}</strong> <span class="note">(${esc(fmtDate(s.date))}${s.note?' · '+esc(s.note):''})</span></div><div style="display:flex;align-items:center;gap:8px"><span class="amt">${inr(s.amount)}</span><button type="button" class="btn-xs" data-del-settle="${esc(s.id)}" aria-label="Remove settlement">×</button></div></div>`;
+  }).join('');
+
+  // Where it went
+  const byCat={}; list.forEach(e=>{byCat[e.cat]=r2((byCat[e.cat]||0)+e.amount);});
+  const cIds=Object.keys(byCat).sort((a,b)=>byCat[b]-byCat[a]);
+  $('#g-cats').innerHTML=cIds.length?cIds.map(id=>{
+    const pct=total>0?byCat[id]/total*100:0, c=catById(id);
+    return `<div class="row" style="--cc:var(--c-${c.id})"><div class="row-top"><span class="nm"><span class="ci">${catSvg(c.id)}</span>${esc(c.name)}</span><span class="amt">${inr(byCat[id])}<small>${Math.round(pct)}%</small></span></div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div></div>`;
+  }).join(''):'<p class="note" style="padding:12px 0;margin:0">No expenses logged yet.</p>';
+
+  const byPaid={}; g.members.forEach(m=>{byPaid[m.id]=0;});
+  list.forEach(e=>{byPaid[e.paidBy]=r2((byPaid[e.paidBy]||0)+e.amount);});
+  const pIds=Object.keys(byPaid).sort((a,b)=>byPaid[b]-byPaid[a]);
+  $('#g-by-member').innerHTML=pIds.length?pIds.map(id=>{
+    const m=memberById(g,id), val=byPaid[id], pct=total>0?val/total*100:0;
+    return `<div class="row" style="--cc:${esc(m.color||'#0B6B58')}"><div class="row-top"><span class="nm"><span class="g-dot" style="background:${esc(m.color||'#0B6B58')}"></span>${esc(m.name)}</span><span class="amt">${inr(val)}<small>${Math.round(pct)}%</small></span></div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div></div>`;
+  }).join(''):'<p class="note" style="padding:12px 0;margin:0">No expenses yet.</p>';
+
+  const byMode={}; list.forEach(e=>{byMode[e.mode]=r2((byMode[e.mode]||0)+e.amount);});
+  const mIds=Object.keys(byMode).sort((a,b)=>byMode[b]-byMode[a]);
+  $('#g-by-mode').innerHTML=mIds.length?mIds.map(id=>{
+    const pct=total>0?byMode[id]/total*100:0;
+    return `<div class="row"><div class="row-top"><span class="nm">${esc(modeName(id))}</span><span class="amt">${inr(byMode[id])}<small>${Math.round(pct)}%</small></span></div><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div></div>`;
+  }).join(''):'<p class="note" style="padding:12px 0;margin:0">No expenses yet.</p>';
+
+  // History timeline
+  const hq=($('#g-hist-search').value||'').trim().toLowerCase();
+  const hf=$('#g-hist-filter').value||'all';
+  const hist=(g.history||[]).filter(h=>{
+    if(hf!=='all'&&h.type!==hf)return false;
+    if(hq&&!(h.summary+' '+(h.actorName||'')).toLowerCase().includes(hq))return false;
+    return true;
+  });
+  const symMap={exp:'+',edit:'✎',del:'×',settle:'✓',group:'⇄'};
+  $('#g-hist-list').innerHTML=hist.length
+    ?hist.map(h=>`<li class="tl-item"><span class="tl-dot ${esc(h.type||'exp')}">${symMap[h.type]||'•'}</span><span class="tl-body"><span class="tl-title">${esc(h.summary)}</span><span class="tl-meta"><span>By ${esc(h.actorName||'Member')}</span><span>${esc(fmtStamp(h.ts))}</span></span></span>${h.amount>0?`<span class="tl-amt">${inr(h.amount)}</span>`:'<span></span>'}</li>`).join('')
+    :'<li><p class="note" style="padding:14px;margin:0">No activity recorded for this filter yet.</p></li>';
+}
+
+function setGroupSubView(v){
+  gSubView=v;
+  document.querySelectorAll('#g-subnav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.gview===v?'true':'false'));
+  $('#g-pane-expenses').hidden=v!=='expenses';
+  $('#g-pane-where').hidden=v!=='where';
+  $('#g-pane-history').hidden=v!=='history';
+}
+
+// Group Expense Sheet
+function renderSplitRows(g,checkedIds,customMap,splitType){
+  const amt=parseFloat($('#ge-amount').value)||0;
+  const eq=splitType==='equal'?splitEqual(amt,checkedIds):{};
+  $('#ge-splits').innerHTML=g.members.map(m=>{
+    const on=checkedIds.includes(m.id);
+    const val=splitType==='equal'?(on?(eq[m.id]||0):''):(customMap[m.id]!==undefined?customMap[m.id]:'');
+    return `<div class="split-row"><label class="split-chk"><input type="checkbox" data-smid="${esc(m.id)}"${on?' checked':''}><span>${esc(m.name)}</span></label><div class="money"><span>₹</span><input type="number" inputmode="decimal" min="0" step="any" data-samt="${esc(m.id)}" value="${val===''?'':val}" ${splitType==='equal'||!on?'readonly':''} placeholder="0"></div></div>`;
+  }).join('');
+  updateSplitHint();
+}
+
+function updateSplitHint(){
+  const total=r2(parseFloat($('#ge-amount').value)||0);
+  const st=getVal('gesplit')||'equal';
+  const rows=[...document.querySelectorAll('#ge-splits .split-row')];
+  const checked=[];
+  let sumS=0;
+  rows.forEach(r=>{
+    const cb=r.querySelector('[data-smid]'), inp=r.querySelector('[data-samt]');
+    if(cb.checked){checked.push(cb.dataset.smid);sumS=r2(sumS+(parseFloat(inp.value)||0));}
+  });
+  if(st==='equal'){
+    const eq=splitEqual(total,checked);
+    rows.forEach(r=>{
+      const cb=r.querySelector('[data-smid]'), inp=r.querySelector('[data-samt]');
+      inp.readOnly=true;
+      inp.value=cb.checked&&total>0?(eq[cb.dataset.smid]||0):'';
+    });
+    $('#ge-split-hint').textContent=checked.length&&total>0
+      ?`Split equally among ${checked.length} (~${inr(r2(total/checked.length))} each).`
+      :'Pick who shares this spend.';
+  }else{
+    rows.forEach(r=>{
+      const cb=r.querySelector('[data-smid]'), inp=r.querySelector('[data-samt]');
+      inp.readOnly=!cb.checked;
+      if(!cb.checked)inp.value='';
+    });
+    const diff=r2(total-sumS);
+    $('#ge-split-hint').textContent=Math.abs(diff)<0.05
+      ?'Split matches total amount.'
+      :(diff>0?`${inr(diff)} left to assign.`:`${inr(-diff)} over the total amount.`);
+  }
+}
+
+function openGExpSheet(exp){
+  const g=activeGroup();
+  if(!g){openGroupCfg(null);return;}
+  editingGExpId=(exp&&exp.id)||null;
+  geDelArmed=false;
+  const me=meMember(g);
+  $('#ge-title').textContent=editingGExpId?'Edit group spend':'Add group spend';
+  $('#ge-amount').value=exp?exp.amount:'';
+  choices($('#ge-paidby'),'gepaid',g.members,exp?exp.paidBy:me.id);
+  choices($('#ge-split-type'),'gesplit',[{id:'equal',name:'Equal split'},{id:'custom',name:'Custom amounts'}],exp?(exp.splitType||'equal'):'equal');
+  const ids=exp&&exp.splits?Object.keys(exp.splits).filter(k=>exp.splits[k]>0):g.members.map(m=>m.id);
+  renderSplitRows(g,ids,exp&&exp.splits?exp.splits:{},exp?(exp.splitType||'equal'):'equal');
+  choices($('#ge-cats'),'gecat',CATS,exp?exp.cat:'food');
+  choices($('#ge-modes'),'gemode',MODES,exp?exp.mode:'upi');
+  $('#ge-note').value=exp?(exp.note||''):'';
+  $('#ge-date').max=today();
+  $('#ge-date').value=exp?exp.date:today();
+  const hasPersonal=!!(exp&&state.entries.some(x=>x.gExpId===exp.id&&x.gId===g.id));
+  $('#ge-sync-personal').checked=editingGExpId?hasPersonal:true;
+  $('#ge-error').textContent='';
+  const del=$('#ge-delete');del.hidden=!editingGExpId;del.textContent='Delete';
+  $('#ge-save').textContent=editingGExpId?'Save changes':'Save group spend';
+  $('#g-exp-overlay').hidden=false;
+  document.documentElement.style.overflow='hidden';
+  setTimeout(()=>{try{$('#ge-amount').focus();}catch(err){}},30);
+}
+function closeGExpSheet(){$('#g-exp-overlay').hidden=true;document.documentElement.style.overflow='';}
+
+function openGSettleSheet(prefill){
+  const g=activeGroup();if(!g||g.members.length<2){toast('Add at least 2 members first');return;}
+  const debts=simplifyDebts(g,groupBalances(g));
+  const defFrom=prefill?prefill.from:(debts[0]?debts[0].from:g.meId);
+  const defTo=prefill?prefill.to:(debts[0]?debts[0].to:(g.members.find(m=>m.id!==defFrom)||g.members[0]).id);
+  const defAmt=prefill?prefill.amount:(debts[0]?debts[0].amount:'');
+  choices($('#gs-from'),'gsfrom',g.members,defFrom);
+  choices($('#gs-to'),'gsto',g.members,defTo);
+  choices($('#gs-modes'),'gsmode',MODES,'upi');
+  $('#gs-amount').value=defAmt;
+  $('#gs-date').max=today();
+  $('#gs-date').value=today();
+  $('#gs-note').value='';
+  $('#gs-error').textContent='';
+  $('#g-settle-overlay').hidden=false;
+  document.documentElement.style.overflow='hidden';
+}
+function closeGSettleSheet(){$('#g-settle-overlay').hidden=true;document.documentElement.style.overflow='';}
+
+// Group Create / Settings Sheet
+function renderCfgMembers(){
+  const host=$('#gc-members-list'), sel=$('#gc-me-select');
+  const prevMe=sel.value;
+  host.innerHTML=gcDraftMembers.map((m,i)=>`<div class="limrow"><span class="nm"><span class="g-dot" style="background:${esc(m.color)}"></span><input class="txt" style="padding:7px 10px" data-cm-idx="${i}" value="${esc(m.name)}" maxlength="28"></span><button type="button" class="btn-xs" data-cm-del="${i}" aria-label="Remove member">×</button></div>`).join('');
+  sel.innerHTML=gcDraftMembers.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('');
+  if(gcDraftMembers.some(m=>m.id===prevMe))sel.value=prevMe;
+  else if(editingGroupId){
+    const g=state.groups.find(x=>x.id===editingGroupId);
+    if(g&&gcDraftMembers.some(m=>m.id===g.meId))sel.value=g.meId;
+  }
+}
+
+function openGroupCfg(g){
+  editingGroupId=g?g.id:null;
+  gcDelArmed=false;
+  $('#gc-title').textContent=g?'Group settings':'Create new group';
+  $('#gc-name').value=g?g.name:'';
+  $('#gc-budget').value=g&&g.budget>0?g.budget:'';
+  $('#gc-member-in').value='';
+  $('#gc-error').textContent='';
+  $('#gc-sync-status').textContent='';
+  gcDraftMembers=g?g.members.map(m=>Object.assign({},m)):[
+    {id:uid('gm'),name:'You',color:GROUP_COLORS[0],joinedAt:Date.now()},
+    {id:uid('gm'),name:'Friend 1',color:GROUP_COLORS[1],joinedAt:Date.now()}
+  ];
+  renderCfgMembers();
+  if(g)$('#gc-me-select').value=g.meId;
+  $('#gc-sync-url').value=g?(g.syncUrl||''):'';
+  $('#gc-sync-pin').value=g?(state.groupPins[g.id]||''):'';
+  $('#gc-live-wrap').open=!!(g&&g.syncUrl);
+  const del=$('#gc-delete');del.hidden=!g;del.textContent='Delete group';
+  $('#gc-save').textContent=g?'Save settings':'Create group';
+  $('#g-cfg-overlay').hidden=false;
+  document.documentElement.style.overflow='hidden';
+}
+function closeGroupCfg(){$('#g-cfg-overlay').hidden=true;document.documentElement.style.overflow='';}
+
+// Sync Code Compression & Web Crypto AES-GCM
+function b64uEnc(bytes){
+  let bin='';
+  for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function b64uDec(str){
+  let s=str.replace(/-/g,'+').replace(/_/g,'/');
+  while(s.length%4)s+='=';
+  const bin=atob(s), out=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+  return out;
+}
+function groupPayload(g){
+  return {
+    v:1, id:g.id, code:g.code, name:g.name, budget:g.budget||0, updatedAt:g.updatedAt||Date.now(),
+    syncUrl:g.syncUrl||'',
+    members:(g.members||[]).map(m=>({id:m.id,name:m.name,color:m.color,joinedAt:m.joinedAt||0})),
+    expenses:(g.expenses||[]).map(e=>Object.assign({},e,{s:undefined})),
+    settlements:(g.settlements||[]).map(s=>Object.assign({},s,{s:undefined})),
+    history:(g.history||[]).slice(0,250)
+  };
+}
+async function encodeGroupSync(g){
+  const json=JSON.stringify(groupPayload(g));
+  const raw=new TextEncoder().encode(json);
+  if(typeof CompressionStream!=='undefined'){
+    try{
+      const cs=new CompressionStream('deflate-raw');
+      const w=cs.writable.getWriter();w.write(raw);w.close();
+      const buf=await new Response(cs.readable).arrayBuffer();
+      return 'KB1Z:'+b64uEnc(new Uint8Array(buf));
+    }catch(e){}
+  }
+  return 'KB1J:'+b64uEnc(raw);
+}
+async function decodeGroupSync(input){
+  let s=String(input||'').trim();
+  const m=s.match(/#sync=([A-Za-z0-9:_\-]+)/);
+  if(m)s=m[1];
+  let obj=null;
+  if(s.startsWith('KB1Z:')){
+    if(typeof DecompressionStream==='undefined')throw new Error('Browser cannot decompress KB1Z code.');
+    const bytes=b64uDec(s.slice(5));
+    const ds=new DecompressionStream('deflate-raw');
+    const w=ds.writable.getWriter();w.write(bytes);w.close();
+    const text=await new Response(ds.readable).text();
+    obj=JSON.parse(text);
+  }else if(s.startsWith('KB1J:')){
+    const text=new TextDecoder().decode(b64uDec(s.slice(5)));
+    obj=JSON.parse(text);
+  }else if(s.startsWith('{')){
+    const j=JSON.parse(s);
+    obj=j&&j.app==='kharcha-group'?j.group:j;
+  }
+  if(!obj||!obj.id||!Array.isArray(obj.members)||!Array.isArray(obj.expenses))throw new Error('Invalid group sync code');
+  if(!Array.isArray(obj.settlements))obj.settlements=[];
+  if(!Array.isArray(obj.history))obj.history=[];
+  return obj;
+}
+
+function mergeGroupCRDT(local,incoming,chosenMeId,newMemberName){
+  const memMap=new Map();
+  const addMem=m=>{
+    if(!m||!m.id)return;
+    const prev=memMap.get(m.id);
+    if(!prev||(m.joinedAt||0)>=(prev.joinedAt||0))memMap.set(m.id,Object.assign({},prev||{},m));
+  };
+  (local?local.members:[]).forEach(addMem);
+  (incoming.members||[]).forEach(addMem);
+
+  let meId=chosenMeId||(local&&local.meId)||'';
+  if(chosenMeId==='__new__'&&newMemberName){
+    const nm=newMemberName.trim().slice(0,28);
+    const existing=[...memMap.values()].find(m=>m.name.toLowerCase()===nm.toLowerCase());
+    if(existing)meId=existing.id;
+    else{
+      const created={id:uid('gm'),name:nm,color:GROUP_COLORS[memMap.size%GROUP_COLORS.length],joinedAt:Date.now()};
+      memMap.set(created.id,created);
+      meId=created.id;
+    }
+  }
+  if(!meId||!memMap.has(meId))meId=([...memMap.values()][0]&&[...memMap.values()][0].id)||'';
+
+  const mergeItems=(a,b)=>{
+    const map=new Map();
+    (a||[]).forEach(x=>{if(x&&x.id)map.set(x.id,Object.assign({},x));});
+    (b||[]).forEach(x=>{
+      if(!x||!x.id)return;
+      const p=map.get(x.id);
+      if(!p||(x.updatedAt||x.createdAt||0)>=(p.updatedAt||p.createdAt||0))map.set(x.id,Object.assign({},x));
+    });
+    return [...map.values()];
+  };
+
+  const histMap=new Map();
+  ((local&&local.history)||[]).concat(incoming.history||[]).forEach(h=>{if(h&&h.id)histMap.set(h.id,h);});
+  const history=[...histMap.values()].sort((a,b)=>b.ts-a.ts).slice(0,500);
+
+  const localNewer=local&&(local.updatedAt||0)>(incoming.updatedAt||0);
+  const merged={
+    id:incoming.id,
+    code:incoming.code||(local&&local.code)||genGroupCode(),
+    name:localNewer?local.name:incoming.name,
+    budget:localNewer?(local.budget||0):(incoming.budget||0),
+    members:[...memMap.values()],
+    meId:meId,
+    expenses:mergeItems(local&&local.expenses,incoming.expenses),
+    settlements:mergeItems(local&&local.settlements,incoming.settlements),
+    history:history,
+    updatedAt:Math.max(local?local.updatedAt||0:0,incoming.updatedAt||0,Date.now()),
+    syncUrl:(local&&local.syncUrl)||incoming.syncUrl||''
+  };
+  if(chosenMeId==='__new__'&&newMemberName){
+    pushHistory(merged,{actorId:meId,actorName:memberById(merged,meId).name,type:'group',summary:memberById(merged,meId).name+' joined the group'});
+  }else if(!local){
+    pushHistory(merged,{actorId:meId,actorName:memberById(merged,meId).name,type:'group',summary:memberById(merged,meId).name+' synced this group'});
+  }
+  return merged;
+}
+
+// Optional AES-GCM Encryption + Firebase Realtime DB Live Sync
+async function deriveAesKey(pin,salt){
+  const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt:new TextEncoder().encode('kb:'+salt),iterations:50000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function wrapRemotePayload(g){
+  const payload=groupPayload(g);
+  const pin=state.groupPins[g.id];
+  if(!pin||!crypto||!crypto.subtle)return payload;
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await deriveAesKey(pin,g.code||g.id);
+  const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv:iv},key,new TextEncoder().encode(JSON.stringify(payload)));
+  return {enc:1,iv:b64uEnc(iv),ct:b64uEnc(new Uint8Array(ct))};
+}
+async function unwrapRemotePayload(g,data){
+  if(!data)return null;
+  if(data.enc===1){
+    const pin=state.groupPins[g.id];
+    if(!pin)throw new Error('This live group is PIN-encrypted. Enter the PIN in Group settings.');
+    const key=await deriveAesKey(pin,g.code||g.id);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64uDec(data.iv)},key,b64uDec(data.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+  return data;
+}
+function rtdbEndpoint(g){
+  const base=(g.syncUrl||'').trim().replace(/\/+$/,'');
+  if(!base)return '';
+  const key=(g.code||g.id).replace(/[^A-Za-z0-9_-]/g,'');
+  return base+'/kharcha_groups/'+key+'.json';
+}
+async function pushGroupSync(g){
+  const url=rtdbEndpoint(g);
+  if(!url)return false;
+  const body=await wrapRemotePayload(g);
+  const res=await fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!res.ok)throw new Error('Sync server answered '+res.status);
+  return true;
+}
+let syncingNow=false;
+async function syncGroupLive(g,quiet){
+  const url=rtdbEndpoint(g);
+  if(!url||syncingNow)return;
+  syncingNow=true;
+  try{
+    const res=await fetch(url,{cache:'no-store'});
+    if(!res.ok)throw new Error('Sync server answered '+res.status);
+    const raw=await res.json();
+    if(raw){
+      const remote=await unwrapRemotePayload(g,raw);
+      if(remote&&Array.isArray(remote.expenses)){
+        const merged=mergeGroupCRDT(g,remote,g.meId,'');
+        const idx=state.groups.findIndex(x=>x.id===g.id);
+        if(idx>=0)state.groups[idx]=merged;
+        save();
+        g=merged;
+      }
+    }
+    await pushGroupSync(g);
+    if(tab==='groups')renderGroups();
+    if(!quiet)toast('Synced '+g.name);
+  }catch(err){
+    if(!quiet)toast(err&&err.message?err.message:'Live sync failed');
+  }finally{syncingNow=false;}
+}
+let lastAutoPull=0;
+function autoPullActiveGroup(){
+  const g=activeGroup();
+  if(!g||!rtdbEndpoint(g))return;
+  if(Date.now()-lastAutoPull<15000)return;
+  lastAutoPull=Date.now();
+  syncGroupLive(g,true);
+}
+
+let pendingSyncObj=null, currentSyncCode='';
+function setGSyncMode(mode){
+  document.querySelectorAll('#gy-tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.gymode===mode?'true':'false'));
+  $('#gy-share-pane').hidden=mode!=='share';
+  $('#gy-join-pane').hidden=mode!=='join';
+}
+async function openGSyncSheet(mode,prefillText){
+  const g=activeGroup();
+  if(!g&&mode==='share')mode='join';
+  setGSyncMode(mode||'share');
+  $('#gy-err').textContent='';
+  $('#gy-preview').hidden=true;
+  $('#gy-who-wrap').hidden=true;
+  $('#gy-merge-btn').hidden=true;
+  pendingSyncObj=null;
+  if(g){
+    $('#gy-code-preview').textContent='Generating sync code...';
+    currentSyncCode=await encodeGroupSync(g);
+    $('#gy-code-preview').textContent=currentSyncCode;
+  }
+  $('#gy-input').value=prefillText||'';
+  $('#g-sync-overlay').hidden=false;
+  document.documentElement.style.overflow='hidden';
+  if(prefillText)parseSyncInput();
+}
+function closeGSyncSheet(){$('#g-sync-overlay').hidden=true;document.documentElement.style.overflow='';}
+
+async function parseSyncInput(){
+  const err=$('#gy-err'), prev=$('#gy-preview'), who=$('#gy-who-wrap'), btn=$('#gy-merge-btn');
+  err.textContent='';prev.hidden=true;who.hidden=true;btn.hidden=true;pendingSyncObj=null;
+  try{
+    const obj=await decodeGroupSync($('#gy-input').value);
+    pendingSyncObj=obj;
+    const activeExp=(obj.expenses||[]).filter(e=>!e.deleted);
+    const total=sum(activeExp);
+    prev.innerHTML=`<strong>${esc(obj.name)}</strong><span>${obj.members.length} members · ${activeExp.length} expenses · ${inr(total)} total</span><span class="note">Members: ${obj.members.map(m=>esc(m.name)).join(', ')}</span>`;
+    prev.hidden=false;
+    const existing=state.groups.find(x=>x.id===obj.id);
+    const sel=$('#gy-who-sel');
+    sel.innerHTML=obj.members.map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')+'<option value="__new__">+ I am a new member...</option>';
+    if(existing&&obj.members.some(m=>m.id===existing.meId))sel.value=existing.meId;
+    $('#gy-new-me').hidden=sel.value!=='__new__';
+    who.hidden=false;
+    btn.hidden=false;
+  }catch(e){
+    err.textContent=(e&&e.message)||'Could not read that sync code or link.';
+  }
+}
+
+function readableGroupSummary(g){
+  const list=periodExpenses(g), total=sum(list), bal=groupBalances(g), debts=simplifyDebts(g,bal);
+  const lines=[`*${g.name}* (${gPeriod==='month'?'This month':'All time'})`,'Total spent: '+inr(total),'','*Who paid:*'];
+  g.members.forEach(m=>{
+    const paid=r2(list.filter(e=>e.paidBy===m.id).reduce((s,e)=>s+e.amount,0));
+    lines.push('- '+m.name+': '+inr(paid));
+  });
+  lines.push('','*Settlements needed:*');
+  if(debts.length)debts.forEach(d=>lines.push('- '+memberById(g,d.from).name+' owes '+memberById(g,d.to).name+' '+inr(d.amount)));
+  else lines.push('- Everyone is settled up');
+  lines.push('','*Recent expenses:*');
+  list.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).forEach(e=>{
+    lines.push(`- ${fmtDate(e.date)}: ${e.note||catById(e.cat).name} — ${inr(e.amount)} (by ${memberById(g,e.paidBy).name})`);
+  });
+  return lines.join('\n');
+}
+/*GROUPS-END*/
+
+function renderBanner(){$('#banner').hidden=!(state.entries.some(e=>e.s)||state.sampleBudget||state.loans.some(l=>l.s)||state.groups.some(g=>g.s));}
 
 function renderQuick(){
   $('#d-quick').innerHTML=QUICK.map((q,i)=>`<button type="button" class="qchip" data-q="${i}">${esc(q.note)} ${inr(q.amount)}</button>`).join('');
@@ -978,7 +1984,7 @@ function renderAlerts(){
 function buildCatLimits(){
   $('#b-catlim-body').innerHTML=CATS.map(c=>`<div class="limrow"><label for="b-cl-${c.id}">${esc(c.name)}</label><div class="money"><span>₹</span><input id="b-cl-${c.id}" data-cat="${c.id}" type="number" inputmode="numeric" min="0" step="50" placeholder="Auto" autocomplete="off"></div></div>`).join('');
 }
-function renderAll(){renderBanner();renderAlerts();renderDay();renderLoans();renderBudget();renderInsights();}
+function renderAll(){renderBanner();renderAlerts();renderDay();renderGroups();renderLoans();renderBudget();renderInsights();}
 
 function choices(host,name,opts,val){
   host.innerHTML=opts.map(o=>`<label class="chip"><input type="radio" id="${name}-${o.id}" name="${name}" value="${o.id}"${o.id===val?' checked':''}><span>${esc(o.name)}</span></label>`).join('');
@@ -1014,9 +2020,10 @@ function closeSheet(){
 
 function setTab(t){
   tab=t;
-  ['day','loans','budget','insights'].forEach(k=>{$('#tab-'+k).hidden=k!==t;});
+  ['day','groups','loans','budget','insights'].forEach(k=>{$('#tab-'+k).hidden=k!==t;});
   document.querySelectorAll('.tab').forEach(b=>{if(b.dataset.tab===t)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  $('#fab-label').textContent=t==='loans'?'Add loan':'Add spend';
+  $('#fab-label').textContent=t==='loans'?'Add loan':(t==='groups'?'Add group spend':'Add spend');
+  if(t==='groups'){renderGroups();autoPullActiveGroup();}
   if(t==='loans')renderLoans();
   if(t==='budget'){renderBudget();renderAuto();}
   if(t==='insights')renderInsights();
@@ -1182,6 +2189,7 @@ function importBackup(file){
       if(!d||!Array.isArray(d.entries)||!Array.isArray(d.loans||[]))throw new Error('bad');
       if(!confirm('Replace everything in Kharcha with this backup?'))return;
       d.salary=Number(d.salary)||0;d.save=Number(d.save)||0;d.loans=d.loans||[];d.sampleBudget=false;if(!(d.loanSeq>0))d.loanSeq=d.loans.length;
+      d.groups=Array.isArray(d.groups)?d.groups:[];d.groupPins=d.groupPins||{};if(!d.activeGroupId&&d.groups.length)d.activeGroupId=d.groups[0].id;
       state=d;save();
       buildCatLimits();syncBudgetInputs();renderAll();
       try{syncLoanReminders();}catch(e){}
@@ -1204,12 +2212,16 @@ function init(){
   renderAuto();
 
   document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
-  $('#fab').addEventListener('click',()=>{if(tab==='loans')openLoanSheet(null);else openSheet(null);});
+  $('#fab').addEventListener('click',()=>{if(tab==='loans')openLoanSheet(null);else if(tab==='groups')openGExpSheet(null);else openSheet(null);});
   $('#sheet-close').addEventListener('click',closeSheet);
   $('#overlay').addEventListener('click',e=>{if(e.target===$('#overlay'))closeSheet();});
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
-    if(!$('#loan-overlay').hidden)closeLoanSheet();
+    if(!$('#g-sync-overlay').hidden)closeGSyncSheet();
+    else if(!$('#g-cfg-overlay').hidden)closeGroupCfg();
+    else if(!$('#g-settle-overlay').hidden)closeGSettleSheet();
+    else if(!$('#g-exp-overlay').hidden)closeGExpSheet();
+    else if(!$('#loan-overlay').hidden)closeLoanSheet();
     else if(!$('#overlay').hidden)closeSheet();
   });
 
@@ -1376,9 +2388,284 @@ function init(){
   $('#clear-sample').addEventListener('click',()=>{
     state.entries=state.entries.filter(e=>!e.s);
     state.loans=state.loans.filter(l=>!l.s);
+    state.groups=state.groups.filter(g=>!g.s);
+    if(!state.groups.some(g=>g.id===state.activeGroupId))state.activeGroupId=state.groups[0]?state.groups[0].id:null;
     if(state.sampleBudget){state.salary=0;state.save=0;state.sampleBudget=false;}
     save();syncBudgetInputs();renderAll();toast('Sample data cleared');
   });
+
+  // Groups events
+  $('#g-picker').addEventListener('click',e=>{
+    const b=e.target.closest('[data-gid]');if(!b)return;
+    state.activeGroupId=b.dataset.gid;save();renderGroups();autoPullActiveGroup();
+  });
+  $('#g-new-btn').addEventListener('click',()=>openGroupCfg(null));
+  $('#g-empty-new').addEventListener('click',()=>openGroupCfg(null));
+  $('#g-join-btn').addEventListener('click',()=>openGSyncSheet('join',''));
+  $('#g-empty-join').addEventListener('click',()=>openGSyncSheet('join',''));
+  $('#g-cfg-btn').addEventListener('click',()=>{const g=activeGroup();if(g)openGroupCfg(g);});
+  $('#g-me-btn').addEventListener('click',()=>{
+    const g=activeGroup();if(!g||g.members.length<2)return;
+    const i=g.members.findIndex(m=>m.id===g.meId);
+    g.meId=g.members[(i+1)%g.members.length].id;
+    save();renderGroups();toast('Acting as '+meMember(g).name);
+  });
+  $('#g-period-btn').addEventListener('click',()=>{gPeriod=gPeriod==='month'?'all':'month';renderGroups();});
+  $('#g-share-btn').addEventListener('click',()=>openGSyncSheet('share',''));
+  $('#g-sync-now-btn').addEventListener('click',()=>{const g=activeGroup();if(g)syncGroupLive(g,false);});
+  $('#g-settle-btn').addEventListener('click',()=>openGSettleSheet(null));
+  $('#g-balances-wrap').addEventListener('click',e=>{
+    const b=e.target.closest('[data-qsettle]');if(!b)return;
+    const p=b.dataset.qsettle.split('|');
+    openGSettleSheet({from:p[0],to:p[1],amount:parseFloat(p[2])||''});
+  });
+  $('#g-subnav').addEventListener('click',e=>{
+    const b=e.target.closest('[data-gview]');if(b)setGroupSubView(b.dataset.gview);
+  });
+  $('#g-search').addEventListener('input',renderGroups);
+  $('#g-f-member').addEventListener('change',renderGroups);
+  $('#g-f-cat').addEventListener('change',renderGroups);
+  $('#g-hist-search').addEventListener('input',renderGroups);
+  $('#g-hist-filter').addEventListener('change',renderGroups);
+  $('#g-exp-list').addEventListener('click',e=>{
+    const b=e.target.closest('[data-gexp]');if(!b)return;
+    const g=activeGroup();if(!g)return;
+    const exp=g.expenses.find(x=>x.id===b.dataset.gexp);if(exp)openGExpSheet(exp);
+  });
+  $('#g-set-list').addEventListener('click',e=>{
+    const b=e.target.closest('[data-del-settle]');if(!b)return;
+    const g=activeGroup();if(!g)return;
+    const s=g.settlements.find(x=>x.id===b.dataset.delSettle);if(!s)return;
+    if(!confirm('Remove this settlement record?'))return;
+    s.deleted=true;s.updatedAt=Date.now();g.updatedAt=Date.now();
+    pushHistory(g,{actorId:g.meId,actorName:meMember(g).name,type:'del',summary:'Removed settlement of '+inr(s.amount),amount:s.amount});
+    save();renderGroups();syncGroupLive(g,true);toast('Settlement removed');
+  });
+  $('#g-text-share').addEventListener('click',async()=>{
+    const g=activeGroup();if(!g)return;
+    const txt=readableGroupSummary(g);
+    try{if(navigator.share){await navigator.share({title:g.name+' summary',text:txt});return;}}catch(err){if(err&&err.name==='AbortError')return;}
+    try{await navigator.clipboard.writeText(txt);toast('Summary copied');}catch(err){toast('Could not copy summary');}
+  });
+
+  // Group Expense Sheet events
+  $('#ge-close').addEventListener('click',closeGExpSheet);
+  $('#g-exp-overlay').addEventListener('click',e=>{if(e.target===$('#g-exp-overlay'))closeGExpSheet();});
+  $('#ge-amount').addEventListener('input',updateSplitHint);
+  $('#ge-split-type').addEventListener('change',updateSplitHint);
+  $('#ge-splits').addEventListener('change',e=>{if(e.target.matches('[data-smid]'))updateSplitHint();});
+  $('#ge-splits').addEventListener('input',e=>{if(e.target.matches('[data-samt]'))updateSplitHint();});
+  $('#ge-delete').addEventListener('click',()=>{
+    const b=$('#ge-delete'), g=activeGroup();
+    if(!g||!editingGExpId)return;
+    if(!geDelArmed){geDelArmed=true;b.textContent='Tap again to delete';return;}
+    const exp=g.expenses.find(x=>x.id===editingGExpId);
+    if(exp){
+      exp.deleted=true;exp.updatedAt=Date.now();g.updatedAt=Date.now();
+      pushHistory(g,{actorId:g.meId,actorName:meMember(g).name,type:'del',summary:'Deleted '+inr(exp.amount)+' ('+(exp.note||catById(exp.cat).name)+')',amount:exp.amount,expId:exp.id});
+      syncPersonalEntry(g,exp,false);
+    }
+    save();closeGExpSheet();renderAll();syncGroupLive(g,true);toast('Group spend deleted');
+  });
+  $('#g-exp-sheet').addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const g=activeGroup();if(!g)return;
+    const err=$('#ge-error');
+    const amount=r2(parseFloat($('#ge-amount').value)||0);
+    const date=$('#ge-date').value||today();
+    if(!(amount>0)){err.textContent='Enter an amount greater than zero.';$('#ge-amount').focus();return;}
+    const paidBy=getVal('gepaid')||g.meId;
+    const splitType=getVal('gesplit')||'equal';
+    const checked=[]; const custom={};
+    document.querySelectorAll('#ge-splits .split-row').forEach(r=>{
+      const cb=r.querySelector('[data-smid]'), inp=r.querySelector('[data-samt]');
+      if(cb.checked){checked.push(cb.dataset.smid);custom[cb.dataset.smid]=r2(parseFloat(inp.value)||0);}
+    });
+    if(!checked.length){err.textContent='Select at least one person to split with.';return;}
+    let splits={};
+    if(splitType==='equal')splits=splitEqual(amount,checked);
+    else{
+      const tot=r2(checked.reduce((s,id)=>s+custom[id],0));
+      if(Math.abs(tot-amount)>=0.05){err.textContent=`Custom split (${inr(tot)}) must equal ${inr(amount)}.`;return;}
+      checked.forEach(id=>{if(custom[id]>0)splits[id]=custom[id];});
+      if(Math.abs(tot-amount)>0&&checked.length){splits[checked[0]]=r2((splits[checked[0]]||0)+(amount-tot));}
+    }
+    const now=Date.now();
+    const cat=getVal('gecat')||'other';
+    const note=$('#ge-note').value.trim().slice(0,80);
+    const mode=getVal('gemode')||'upi';
+    const isEdit=!!editingGExpId;
+    let exp=isEdit?g.expenses.find(x=>x.id===editingGExpId):null;
+    if(exp){
+      Object.assign(exp,{amount:amount,cat:cat,note:note,mode:mode,paidBy:paidBy,splitType:splitType,splitWith:checked,splits:splits,date:date>today()?today():date,updatedAt:now});
+      pushHistory(g,{actorId:g.meId,actorName:meMember(g).name,type:'edit',summary:`Updated ${note||catById(cat).name} to ${inr(amount)}`,amount:amount,cat:cat,expId:exp.id});
+    }else{
+      exp={id:uid('ge'),amount:amount,cat:cat,note:note,mode:mode,paidBy:paidBy,splitType:splitType,splitWith:checked,splits:splits,date:date>today()?today():date,createdAt:now,updatedAt:now,createdBy:g.meId};
+      g.expenses.push(exp);
+      const payerName=memberById(g,paidBy).name;
+      pushHistory(g,{actorId:g.meId,actorName:meMember(g).name,type:'exp',summary:`${payerName} paid ${inr(amount)} for ${note||catById(cat).name} (${splitType==='equal'?'split among '+checked.length:'custom split'})`,amount:amount,cat:cat,expId:exp.id});
+    }
+    g.updatedAt=now;
+    syncPersonalEntry(g,exp,$('#ge-sync-personal').checked);
+    save();closeGExpSheet();renderAll();syncGroupLive(g,true);
+    toast((isEdit?'Updated ':'Added ')+inr(amount)+' in '+g.name);
+  });
+
+  // Group Settle Sheet events
+  $('#gs-close').addEventListener('click',closeGSettleSheet);
+  $('#g-settle-overlay').addEventListener('click',e=>{if(e.target===$('#g-settle-overlay'))closeGSettleSheet();});
+  $('#g-settle-sheet').addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const g=activeGroup();if(!g)return;
+    const from=getVal('gsfrom'), to=getVal('gsto'), amount=r2(parseFloat($('#gs-amount').value)||0);
+    const err=$('#gs-error');
+    if(!from||!to||from===to){err.textContent='Choose two different members.';return;}
+    if(!(amount>0)){err.textContent='Enter an amount greater than zero.';$('#gs-amount').focus();return;}
+    const mode=getVal('gsmode')||'upi', date=$('#gs-date').value||today(), note=$('#gs-note').value.trim().slice(0,80);
+    const now=Date.now();
+    const s={id:uid('gs'),from:from,to:to,amount:amount,mode:mode,note:note,date:date>today()?today():date,createdAt:now,updatedAt:now,createdBy:g.meId};
+    g.settlements.push(s);
+    g.updatedAt=now;
+    pushHistory(g,{actorId:g.meId,actorName:meMember(g).name,type:'settle',summary:`${memberById(g,from).name} paid ${memberById(g,to).name} ${inr(amount)} via ${modeName(mode)}${note?' ('+note+')':''}`,amount:amount});
+    save();closeGSettleSheet();renderGroups();syncGroupLive(g,true);
+    toast('Recorded settlement of '+inr(amount));
+  });
+
+  // Group Config Sheet events
+  $('#gc-close').addEventListener('click',closeGroupCfg);
+  $('#g-cfg-overlay').addEventListener('click',e=>{if(e.target===$('#g-cfg-overlay'))closeGroupCfg();});
+  $('#gc-add-member').addEventListener('click',()=>{
+    const inp=$('#gc-member-in'), nm=inp.value.trim().slice(0,28);
+    if(!nm)return;
+    gcDraftMembers.push({id:uid('gm'),name:nm,color:GROUP_COLORS[gcDraftMembers.length%GROUP_COLORS.length],joinedAt:Date.now()});
+    inp.value='';
+    renderCfgMembers();
+  });
+  $('#gc-members-list').addEventListener('input',e=>{
+    const i=e.target.dataset.cmIdx;if(i===undefined)return;
+    if(gcDraftMembers[+i])gcDraftMembers[+i].name=e.target.value.slice(0,28);
+    const sel=$('#gc-me-select'), cur=sel.value;
+    sel.innerHTML=gcDraftMembers.map(m=>`<option value="${esc(m.id)}">${esc(m.name||'Member')}</option>`).join('');
+    if(cur)sel.value=cur;
+  });
+  $('#gc-members-list').addEventListener('click',e=>{
+    const b=e.target.closest('[data-cm-del]');if(!b)return;
+    if(gcDraftMembers.length<=1){$('#gc-error').textContent='Keep at least 1 member in the group.';return;}
+    gcDraftMembers.splice(+b.dataset.cmDel,1);
+    renderCfgMembers();
+  });
+  $('#gc-delete').addEventListener('click',()=>{
+    const b=$('#gc-delete');if(!editingGroupId)return;
+    if(!gcDelArmed){gcDelArmed=true;b.textContent='Tap again to delete group';return;}
+    state.groups=state.groups.filter(x=>x.id!==editingGroupId);
+    delete state.groupPins[editingGroupId];
+    state.entries=state.entries.filter(x=>x.gId!==editingGroupId);
+    state.activeGroupId=state.groups[0]?state.groups[0].id:null;
+    save();closeGroupCfg();renderAll();toast('Group deleted');
+  });
+  $('#gc-sync-test').addEventListener('click',async()=>{
+    const url=$('#gc-sync-url').value.trim().replace(/\/+$/,'');
+    const st=$('#gc-sync-status');
+    if(!url){st.textContent='Enter a Firebase Realtime Database URL first.';return;}
+    st.textContent='Testing connection...';
+    try{
+      const code=editingGroupId?(state.groups.find(x=>x.id===editingGroupId).code):'TEST';
+      const r=await fetch(url+'/kharcha_groups/'+code+'.json',{cache:'no-store'});
+      if(!r.ok)throw new Error('Server returned '+r.status);
+      st.textContent='Connected! Save the group to start syncing.';
+    }catch(err){st.textContent='Connection failed: '+(err&&err.message?err.message:'Check URL & CORS/rules.');}
+  });
+  $('#g-cfg-sheet').addEventListener('submit',ev=>{
+    ev.preventDefault();
+    const name=$('#gc-name').value.trim().slice(0,40);
+    const err=$('#gc-error');
+    if(!name){err.textContent='Enter a group name.';$('#gc-name').focus();return;}
+    const cleanMembers=gcDraftMembers.map(m=>Object.assign({},m,{name:(m.name||'').trim()||'Member'}));
+    if(!cleanMembers.length){err.textContent='Add at least one member.';return;}
+    const budget=Math.max(0,parseFloat($('#gc-budget').value)||0);
+    const meId=$('#gc-me-select').value||cleanMembers[0].id;
+    const syncUrl=$('#gc-sync-url').value.trim().replace(/\/+$/,'');
+    const pin=$('#gc-sync-pin').value;
+    const now=Date.now();
+    let g=editingGroupId?state.groups.find(x=>x.id===editingGroupId):null;
+    if(g){
+      g.name=name;g.budget=budget;g.members=cleanMembers;g.meId=meId;g.syncUrl=syncUrl;g.updatedAt=now;
+      pushHistory(g,{actorId:meId,actorName:memberById(g,meId).name,type:'group',summary:'Updated group settings'});
+    }else{
+      g={id:uid('grp'),code:genGroupCode(),name:name,budget:budget,members:cleanMembers,meId:meId,expenses:[],settlements:[],history:[],updatedAt:now,syncUrl:syncUrl};
+      pushHistory(g,{actorId:meId,actorName:memberById(g,meId).name,type:'group',summary:'Created group "'+name+'" with '+cleanMembers.length+' members'});
+      state.groups.push(g);
+    }
+    if(pin)state.groupPins[g.id]=pin;else delete state.groupPins[g.id];
+    state.activeGroupId=g.id;
+    save();closeGroupCfg();renderAll();
+    if(syncUrl)syncGroupLive(g,false);
+    toast((editingGroupId?'Saved ':'Created ')+g.name);
+  });
+
+  // Sync / Share / Join Sheet events
+  $('#gy-close').addEventListener('click',closeGSyncSheet);
+  $('#g-sync-overlay').addEventListener('click',e=>{if(e.target===$('#g-sync-overlay'))closeGSyncSheet();});
+  $('#gy-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-gymode]');if(b)setGSyncMode(b.dataset.gymode);});
+  $('#gy-copy-code').addEventListener('click',async()=>{
+    if(!currentSyncCode)return;
+    try{await navigator.clipboard.writeText(currentSyncCode);toast('Sync code copied');}catch(e){toast('Select and copy the code above');}
+  });
+  $('#gy-share-link').addEventListener('click',async()=>{
+    const g=activeGroup();if(!g||!currentSyncCode)return;
+    const base=location.protocol.startsWith('http')?(location.origin+location.pathname):'https://luckyj242006-bot.github.io/kharcha--book/';
+    const link=base+'#sync='+currentSyncCode;
+    try{if(navigator.share){await navigator.share({title:'Join '+g.name+' on Kharcha',text:'Open this link in Kharcha to join/sync '+g.name+':',url:link});return;}}catch(err){if(err&&err.name==='AbortError')return;}
+    try{await navigator.clipboard.writeText(link);toast('Invite link copied');}catch(e){$('#gy-code-preview').textContent=link;toast('Link shown above — copy to share');}
+  });
+  $('#gy-export-file').addEventListener('click',async()=>{
+    const g=activeGroup();if(!g)return;
+    const json=JSON.stringify({app:'kharcha-group',version:1,saved:new Date().toISOString(),group:groupPayload(g)},null,2);
+    const name='kharcha-group-'+(g.code||g.id)+'.json';
+    try{
+      const file=new File([json],name,{type:'application/json'});
+      if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:g.name});return;}
+    }catch(err){if(err&&err.name==='AbortError')return;}
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('Group file saved');
+  });
+  $('#gy-share-summary').addEventListener('click',async()=>{
+    const g=activeGroup();if(!g)return;
+    const txt=readableGroupSummary(g);
+    try{if(navigator.share){await navigator.share({title:g.name,text:txt});return;}}catch(err){if(err&&err.name==='AbortError')return;}
+    try{await navigator.clipboard.writeText(txt);toast('Summary copied');}catch(e){}
+  });
+  $('#gy-parse-btn').addEventListener('click',parseSyncInput);
+  $('#gy-file-btn').addEventListener('click',()=>$('#gy-file').click());
+  $('#gy-file').addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{$('#gy-input').value=String(r.result||'');parseSyncInput();};
+    r.readAsText(f);e.target.value='';
+  });
+  $('#gy-who-sel').addEventListener('change',e=>{$('#gy-new-me').hidden=e.target.value!=='__new__';});
+  $('#gy-merge-btn').addEventListener('click',()=>{
+    if(!pendingSyncObj)return;
+    const who=$('#gy-who-sel').value;
+    const newName=$('#gy-new-me').value.trim();
+    if(who==='__new__'&&!newName){$('#gy-err').textContent='Enter your name to join.';$('#gy-new-me').focus();return;}
+    const idx=state.groups.findIndex(x=>x.id===pendingSyncObj.id);
+    const local=idx>=0?state.groups[idx]:null;
+    const merged=mergeGroupCRDT(local,pendingSyncObj,who,newName);
+    if(idx>=0)state.groups[idx]=merged;else state.groups.push(merged);
+    state.activeGroupId=merged.id;
+    save();closeGSyncSheet();setTab('groups');renderAll();
+    if(merged.syncUrl)syncGroupLive(merged,true);
+    toast((local?'Synced ':'Joined ')+merged.name);
+  });
+
+  // Handle incoming #sync=... invite links automatically
+  if(location.hash&&location.hash.includes('sync=')){
+    const raw=location.hash.slice(location.hash.indexOf('sync=')+5);
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+    setTab('groups');
+    openGSyncSheet('join',decodeURIComponent(raw));
+  }
 }
 
 init();
@@ -1392,6 +2679,10 @@ if(NATIVE){
   if(AppPlugin&&AppPlugin.addListener){
     AppPlugin.addListener('backButton',()=>{
       if(!$('#disclosure').hidden){$('#disclosure').hidden=true;return;}
+      if(!$('#g-sync-overlay').hidden){closeGSyncSheet();return;}
+      if(!$('#g-cfg-overlay').hidden){closeGroupCfg();return;}
+      if(!$('#g-settle-overlay').hidden){closeGSettleSheet();return;}
+      if(!$('#g-exp-overlay').hidden){closeGExpSheet();return;}
       if(!$('#loan-overlay').hidden){closeLoanSheet();return;}
       if(!$('#overlay').hidden){closeSheet();return;}
       if(tab!=='day'){setTab('day');return;}
